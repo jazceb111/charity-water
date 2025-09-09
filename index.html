@@ -1,47 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Charity Water Landing Page</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clean Water Campaign</title>
+  <meta name="description" content="Landing page inspired by the provided Canva mockup." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <!-- Hero Section: This is the main banner at the top of the page -->
-    <section class="hero">
-        <!-- Main headline -->
-        <h1>Clean Water for Everyone</h1>
-        <!-- Subheadline -->
-        <p>Join us in bringing safe, clean water to communities in need.</p>
-    </section>
-
-    <!-- Story Section: This tells the story of the nonprofit -->
-    <section class="story">
-        <h2>Our Story</h2>
-        <p>
-         
-    </section>
-
-    <!-- Real-World Impact Story Section -->
-    <section class="impact-story">
-        <!-- Section headline -->
-        <h2>Real Impact: Meet Amina</h2>
-        <!-- Container for image and text -->
-        <div class="impact-content">
-            <!-- Impact image -->
-            <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" alt="Amina smiling with clean water" class="impact-image">
-            <!-- Impact story text -->
-            <p>
-                Amina used to walk miles every day to collect water for her family. Thanks to your support, her village now has a clean water well. Amina can go to school and her family is healthier and happier.
-            </p>
+  <div class="page">
+    <!-- Header -->
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">✳</span>
+          <span class="brand-name"><strong>Charity:Water</strong></span>
         </div>
-    </section>
+      </div>
+    </header>
 
-    <!-- Call-to-Action Section: This encourages visitors to take action -->
-    <section class="call-to-action">
-        <h2>Make a Difference</h2>
-        <p>Your support can help save lives. Every donation brings us closer to a world with clean water for all.</p>
-        <a href="#" class="donate-button">Donate Now</a>
-    </section>
+    <!-- Hero block matching the mockup -->
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <!-- Left copy + drops -->
+          <div class="left">
+            <div class="drops" aria-hidden="true">
+              <!-- Simple SVG water drops -->
+              <svg viewBox="0 0 220 160" class="drop-svg" role="img" aria-label="water drops">
+                <defs>
+                  <linearGradient id="lg" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#7ad3ff"/>
+                    <stop offset="1" stop-color="#2b9bd6"/>
+                  </linearGradient>
+                </defs>
+                <!-- Large drop -->
+                <path d="M110 10 C90 50 60 80 60 110 a50 50 0 0 0 100 0c0-30-30-60-50-100z" fill="url(#lg)" stroke="#1e5e8b" stroke-width="10"/>
+                <!-- Small drop left -->
+                <path d="M40 40 C30 65 15 85 15 105 a30 30 0 0 0 60 0c0-20-15-40-25-65z" fill="#7ad3ff" stroke="#1e5e8b" stroke-width="8"/>
+                <!-- Small drop right -->
+                <path d="M170 55 C160 75 145 95 145 115 a28 28 0 0 0 56 0c0-18-12-36-31-60z" fill="#7ad3ff" stroke="#1e5e8b" stroke-width="8"/>
+              </svg>
+            </div>
+
+            <h1 class="hero-title">
+              Clean Water<br />
+              Changes Everything.<br />
+              Be part of the Story.
+            </h1>
+            <p class="hero-sub">
+              Join a community of bold changemakers bringing lasting clean water
+              to people creating brighter futures. Every project is a step forward and
+              every story is real.
+            </p>
+
+            <!-- Circles CTA row -->
+            <div class="circle-row">
+              <a class="circle cta1" href="#donate"><span>DONATE!</span></a>
+              <div class="circle cta2">
+                <span>ADVOCATE AND<br/>CONTACT GOVERNMENT<br/>OFFICIALS VOICING CONCERNS</span>
+              </div>
+              <div class="circle cta3">
+                <span>PLAN AN EVENT AND<br/>RECRUIT MORE MEMBERS BY EDUCATING<br/>THE COMMUNITY</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right image + notes -->
+          <div class="right">
+            <p class="note-top"><strong>DON’T FORGET:</strong><br/>ATTENDING PROTESTS WITH COMMUNITY<br/>MEMBERS INSPIRE CHANGE!</p>
+            <figure class="hero-photo">
+              <img src="img/water_kid.jpg" alt="Young girl carrying water containers in a rural setting." />
+            </figure>
+            <p class="note-bottom">
+              <strong>ACCESS TO CLEAN WATER IS A<br/>HUMAN RIGHT THAT HAS BEEN<br/>COMMODIFIED</strong><br/>
+              HELP MAKE IT ACCESSIBLE TO<br/>THOSE IN NEED!
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <p>© <span id="year"></span> Charity:Water</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
