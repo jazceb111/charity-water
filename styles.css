@@ -57,7 +57,21 @@ body {
   border-radius: 14px;
   padding: 28px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+}
+
+.note-top {
+  color: #f59f1a;
+  font-weight: 800;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.35);
+}
+
+.drops {
+  position: absolute;
+  top: -60px;   /* raise above container */
+  left: 26px;
+  width: 180px;
+  z-index: 1;
 }
 
 /* Left column */
@@ -142,4 +156,42 @@ body {
   .circle-row{ grid-template-columns: 1fr; gap: 12px; }
   .circle{ border-width: 10px; }
   .hero-title{ margin-top: 46px; }
+}
+
+/* ---- Motion polish (buttons, circles, image) ---- */
+.btn,
+.circle,
+.hero-photo img {
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.15); }
+
+.circle:hover { transform: scale(1.03); box-shadow: 0 14px 28px rgba(0,0,0,.18); }
+
+.hero-photo { overflow: hidden; }        /* keep zoom contained */
+.hero-photo img:hover { transform: scale(1.03); }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---- Motion polish (buttons, circles, image) ---- */
+.btn,
+.circle,
+.hero-photo img {
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.15); }
+
+.circle:hover { transform: scale(1.03); box-shadow: 0 14px 28px rgba(0,0,0,.18); }
+
+.hero-photo { overflow: hidden; }        /* keep zoom contained */
+.hero-photo img:hover { transform: scale(1.03); }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
 }
